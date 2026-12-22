@@ -15,25 +15,32 @@ const MARKETS = {
   eg: { label:'مصر', code:'EGP', symbol:'ج.م', locale:'ar-EG', factor:1.00, production:1.00 }
 };
 
+const reducedRange = (min, max) => [min * 0.85, max * 0.85];
+
 // SAR-equivalent reference ranges per creator, per deliverable.
 const TIER_RATES = {
-  nano:      { minFollowers:1000, maxFollowers:9999, shortVideo:[450,1400], story:[90,260], post:[300,850], longVideo:[900,2500], live:[700,2200], textPost:[120,420] },
-  micro:     { minFollowers:10000, maxFollowers:99999, shortVideo:[1200,5000], story:[220,850], post:[700,2600], longVideo:[2200,9000], live:[1800,6500], textPost:[300,1200] },
-  mid:       { minFollowers:100000, maxFollowers:499999, shortVideo:[4500,15000], story:[700,2600], post:[2400,8500], longVideo:[8500,28000], live:[6000,20000], textPost:[900,4000] },
-  macro:     { minFollowers:500000, maxFollowers:999999, shortVideo:[12000,30000], story:[2000,6500], post:[6500,18000], longVideo:[22000,60000], live:[16000,45000], textPost:[3000,9000] },
-  mega:      { minFollowers:1000000, maxFollowers:2999999, shortVideo:[26000,65000], story:[5000,14000], post:[14000,38000], longVideo:[45000,120000], live:[35000,90000], textPost:[6500,18000] },
-  celebrity: { minFollowers:3000000, maxFollowers:100000000, shortVideo:[55000,160000], story:[11000,35000], post:[30000,90000], longVideo:[90000,280000], live:[70000,200000], textPost:[14000,50000] }
+  nano:      { minFollowers:1000, maxFollowers:9999, shortVideo:reducedRange(450,1400), story:reducedRange(90,260), post:reducedRange(300,850), longVideo:reducedRange(900,2500), live:reducedRange(700,2200), textPost:reducedRange(120,420) },
+  micro:     { minFollowers:10000, maxFollowers:99999, shortVideo:reducedRange(1200,5000), story:reducedRange(220,850), post:reducedRange(700,2600), longVideo:reducedRange(2200,9000), live:reducedRange(1800,6500), textPost:reducedRange(300,1200) },
+  mid:       { minFollowers:100000, maxFollowers:499999, shortVideo:reducedRange(4500,15000), story:reducedRange(700,2600), post:reducedRange(2400,8500), longVideo:reducedRange(8500,28000), live:reducedRange(6000,20000), textPost:reducedRange(900,4000) },
+  macro:     { minFollowers:500000, maxFollowers:999999, shortVideo:reducedRange(12000,30000), story:reducedRange(2000,6500), post:reducedRange(6500,18000), longVideo:reducedRange(22000,60000), live:reducedRange(16000,45000), textPost:reducedRange(3000,9000) },
+  mega:      { minFollowers:1000000, maxFollowers:2999999, shortVideo:reducedRange(26000,65000), story:reducedRange(5000,14000), post:reducedRange(14000,38000), longVideo:reducedRange(45000,120000), live:reducedRange(35000,90000), textPost:reducedRange(6500,18000) },
+  celebrity: { minFollowers:3000000, maxFollowers:100000000, shortVideo:reducedRange(55000,160000), story:reducedRange(11000,35000), post:reducedRange(30000,90000), longVideo:reducedRange(90000,280000), live:reducedRange(70000,200000), textPost:reducedRange(14000,50000) }
 };
 
 // Independent Egypt market ranges in EGP per creator, per deliverable.
 const EGYPT_TIER_RATES = {
-  nano:      { shortVideo:[1800,4500], story:[450,1100], post:[900,2200], longVideo:[3500,8500], live:[2500,6500], textPost:[500,1400] },
-  micro:     { shortVideo:[4000,12000], story:[1100,3000], post:[2200,6000], longVideo:[8000,22000], live:[6000,16000], textPost:[1200,3500] },
-  mid:       { shortVideo:[12000,30000], story:[3000,7000], post:[6000,15000], longVideo:[22000,55000], live:[15000,40000], textPost:[3500,9000] },
-  macro:     { shortVideo:[30000,80000], story:[7000,18000], post:[15000,35000], longVideo:[55000,140000], live:[40000,100000], textPost:[9000,22000] },
-  mega:      { shortVideo:[70000,200000], story:[18000,45000], post:[35000,90000], longVideo:[130000,320000], live:[90000,250000], textPost:[22000,60000] },
-  celebrity: { shortVideo:[150000,500000], story:[40000,120000], post:[80000,250000], longVideo:[280000,750000], live:[200000,650000], textPost:[50000,160000] }
+  nano:      { shortVideo:reducedRange(1800,4500), story:reducedRange(450,1100), post:reducedRange(900,2200), longVideo:reducedRange(3500,8500), live:reducedRange(2500,6500), textPost:reducedRange(500,1400) },
+  micro:     { shortVideo:reducedRange(4000,12000), story:reducedRange(1100,3000), post:reducedRange(2200,6000), longVideo:reducedRange(8000,22000), live:reducedRange(6000,16000), textPost:reducedRange(1200,3500) },
+  mid:       { shortVideo:reducedRange(12000,30000), story:reducedRange(3000,7000), post:reducedRange(6000,15000), longVideo:reducedRange(22000,55000), live:reducedRange(15000,40000), textPost:reducedRange(3500,9000) },
+  macro:     { shortVideo:reducedRange(30000,80000), story:reducedRange(7000,18000), post:reducedRange(15000,35000), longVideo:reducedRange(55000,140000), live:reducedRange(40000,100000), textPost:reducedRange(9000,22000) },
+  mega:      { shortVideo:reducedRange(70000,200000), story:reducedRange(18000,45000), post:reducedRange(35000,90000), longVideo:reducedRange(130000,320000), live:reducedRange(90000,250000), textPost:reducedRange(22000,60000) },
+  celebrity: { shortVideo:reducedRange(150000,500000), story:reducedRange(40000,120000), post:reducedRange(80000,250000), longVideo:reducedRange(280000,750000), live:reducedRange(200000,650000), textPost:reducedRange(50000,160000) }
 };
+
+const FOLLOWER_ANCHORS = Object.entries(TIER_RATES).map(([tier, rates]) => ({
+  tier,
+  followers: Math.sqrt(rates.minFollowers * rates.maxFollowers)
+}));
 
 const CREATOR_PROFILE_MULT = { digital:1.00, expert:1.08, publicFigure:1.18, celebrity:1.35 };
 
@@ -47,9 +54,11 @@ const PLATFORM_MULT = {
 };
 
 const CPM = {
-  instagram:{ min:28, max:72 }, tiktok:{ min:20, max:60 }, snapchat:{ min:18, max:52 },
-  youtube:{ min:38, max:105 }, x:{ min:16, max:45 }, facebook:{ min:14, max:40 }
+  instagram:reducedRange(28,72), tiktok:reducedRange(20,60), snapchat:reducedRange(18,52),
+  youtube:reducedRange(38,105), x:reducedRange(16,45), facebook:reducedRange(14,40)
 };
+const STORY_CPM = { eg:reducedRange(55,140), gulf:reducedRange(18,48) };
+const VIDEO_FORMATS = ['shortVideo','longVideo','live'];
 const INDUSTRY = { general:1, food:1, beauty:1.08, fashion:1.06, technology:1.10, healthcare:1.12, finance:1.18, realestate:1.12, luxury:1.22, education:1.03, automotive:1.12, travel:1.06 };
 const SEASON = { normal:1, high:1.10, ramadan:1.14, national:1.10, shopping:1.08, urgent:1.16 };
 const DEMAND = { flexible:0.97, specific:1.06, high:1.16 };
@@ -58,13 +67,31 @@ const GOAL = { awareness:1, engagement:1.02, leads:1.04, sales:1.06, launch:1.08
 function tierForFollowers(followers){
   return Object.entries(TIER_RATES).find(([,v]) => followers >= v.minFollowers && followers <= v.maxFollowers)?.[0] || 'celebrity';
 }
+function followerRate(followers, rates, type){
+  const upperIndex = FOLLOWER_ANCHORS.findIndex(anchor => followers <= anchor.followers);
+  if (upperIndex === -1) return rates[FOLLOWER_ANCHORS[FOLLOWER_ANCHORS.length - 1].tier][type];
+
+  const upper = FOLLOWER_ANCHORS[upperIndex];
+  const upperRate = rates[upper.tier][type];
+  if (upperIndex === 0 || followers === upper.followers) return upperRate;
+
+  const lower = FOLLOWER_ANCHORS[upperIndex - 1];
+  const weight = Math.log(followers / lower.followers) / Math.log(upper.followers / lower.followers);
+  return rates[lower.tier][type].map((price, i) => price + (upperRate[i] - price) * weight);
+}
+function hasVideo(counts){ return VIDEO_FORMATS.some(type => counts[type] > 0); }
 function tierLabel(t){ return ({nano:'Nano',micro:'Micro',mid:'Mid-tier',macro:'Macro',mega:'Mega',celebrity:'Celebrity'})[t]; }
 function fmt(value, market){
   const m = MARKETS[market];
   const digits = market === 'kw' ? 0 : 0;
   return Math.round(value).toLocaleString(m.locale,{maximumFractionDigits:digits}) + ' ' + m.symbol;
 }
-function likely(min,max){ return Math.sqrt(Math.max(0,min)*Math.max(0,max)); }
+function likely(min,max){
+  const low = Math.max(0,min), high = Math.max(0,max);
+  const product = low * high;
+  // Keep the geometric mean finite even when a large paid budget overflows the product.
+  return Number.isFinite(product) ? Math.sqrt(product) : clamp(Math.sqrt(low) * Math.sqrt(high),low,high);
+}
 function bundleDiscount(totalPerCreator, tier){
   if (['mega','celebrity'].includes(tier)) return 1;
   if (totalPerCreator >= 12) return 0.90;
@@ -78,7 +105,7 @@ function engagementMultiplier(rate, tier){
   return clamp(0.90 + (rate / benchmark) * 0.10, 0.82, 1.22);
 }
 function audienceMultiplier(percent){
-  if (!percent) return 0.95;
+  if (!Number.isFinite(percent) || percent < 0 || percent > 100) return 0.95;
   if (percent < 20) return 0.80;
   if (percent < 40) return 0.92;
   if (percent < 60) return 1.00;
@@ -101,11 +128,13 @@ function productionCost(level, market, videos, creators){
 function addRow(rows,label,min,max){ if(max > 0.5 || min > 0.5) rows.push({label,min,mid:likely(min,max),max}); }
 
 function gather(){
+  const audienceMatch = $('audienceMatch');
+  const { rangeUnderflow, rangeOverflow } = audienceMatch.validity;
   return {
     market:$('market').value, platform:$('platform').value, goal:$('goal').value, industry:$('industry').value,
     days:num('campaignDays',14), season:$('season').value, creators:clamp(num('influencerCount',1),1,100),
     followers:clamp(num('followers',50000),1000,100000000), views:clamp(num('averageViews',0),0,100000000), storyViews:clamp(num('storyViews',0),0,100000000), creatorProfile:$('creatorProfile').value,
-    engagement:clamp(num('engagementRate',0),0,30), audience:clamp(num('audienceMatch',60),0,100), demand:$('creatorDemand').value,
+    engagement:clamp(num('engagementRate',0),0,30), audience:rangeUnderflow || rangeOverflow ? NaN : audienceMatch.valueAsNumber, demand:$('creatorDemand').value,
     counts:{ shortVideo:clamp(num('shortVideoCount'),0,30), story:clamp(num('storyCount'),0,90), post:clamp(num('postCount'),0,30), longVideo:clamp(num('longVideoCount'),0,10), live:clamp(num('liveCount'),0,10), textPost:clamp(num('textPostCount'),0,30)},
     production:$('productionLevel').value, revisions:num('revisionRounds',1), management:$('managementLevel').value,
     paidMedia:Math.max(0,num('paidMediaBudget',0)),
@@ -123,7 +152,10 @@ function validate(d){
 }
 
 function calculate(d){
-  const tier=tierForFollowers(d.followers), rate=(d.market==='eg'?EGYPT_TIER_RATES[tier]:TIER_RATES[tier]), pm=PLATFORM_MULT[d.platform], marketFactor=MARKETS[d.market].factor;
+  const tier=tierForFollowers(d.followers), rates=d.market==='eg'?EGYPT_TIER_RATES:TIER_RATES;
+  const pm=PLATFORM_MULT[d.platform], marketFactor=MARKETS[d.market].factor;
+  const validVideoViews=Number.isFinite(d.views) && d.views>0;
+  const validStoryViews=Number.isFinite(d.storyViews) && d.storyViews>0;
   const perCreatorDeliverables=Object.values(d.counts).reduce((a,b)=>a+b,0);
   const discount=bundleDiscount(perCreatorDeliverables,tier);
   const quality=clamp(engagementMultiplier(d.engagement,tier)*audienceMultiplier(d.audience)*INDUSTRY[d.industry]*SEASON[d.season]*DEMAND[d.demand]*GOAL[d.goal]*(CREATOR_PROFILE_MULT[d.creatorProfile]||1),0.75,1.75);
@@ -131,21 +163,22 @@ function calculate(d){
   const formatRows=[];
   for(const [type,count] of Object.entries(d.counts)){
     if(!count || !pm[type]) continue;
-    let min=rate[type][0]*pm[type]*count*d.creators*marketFactor;
-    let max=rate[type][1]*pm[type]*count*d.creators*marketFactor;
+    const [baseMin, baseMax] = followerRate(d.followers, rates, type);
+    let min=baseMin*pm[type]*count*d.creators*marketFactor;
+    let max=baseMax*pm[type]*count*d.creators*marketFactor;
     min*=discount*quality; max*=discount*quality;
     // Blend follower-card pricing with view-based value for video formats.
-    if(d.views>0 && ['shortVideo','longVideo','live'].includes(type)){
-      const cpm=CPM[d.platform];
-      const viewMin=(d.views/1000)*cpm.min*count*d.creators*marketFactor;
-      const viewMax=(d.views/1000)*cpm.max*count*d.creators*marketFactor;
+    if(validVideoViews && VIDEO_FORMATS.includes(type)){
+      const [minCpm, maxCpm] = CPM[d.platform];
+      const viewMin=(d.views/1000)*minCpm*count*d.creators*marketFactor;
+      const viewMax=(d.views/1000)*maxCpm*count*d.creators*marketFactor;
       min=clamp(min*0.48+viewMin*0.52,min*0.65,min*1.35);
       max=clamp(max*0.52+viewMax*0.48,max*0.72,max*1.25);
     }
-    if(d.storyViews>0 && type==='story'){
-      const storyCpm = d.market==='eg' ? {min:55,max:140} : {min:18,max:48};
-      const storyMin=(d.storyViews/1000)*storyCpm.min*count*d.creators*marketFactor;
-      const storyMax=(d.storyViews/1000)*storyCpm.max*count*d.creators*marketFactor;
+    if(validStoryViews && type==='story'){
+      const [minCpm, maxCpm] = d.market==='eg' ? STORY_CPM.eg : STORY_CPM.gulf;
+      const storyMin=(d.storyViews/1000)*minCpm*count*d.creators*marketFactor;
+      const storyMax=(d.storyViews/1000)*maxCpm*count*d.creators*marketFactor;
       min=clamp(min*0.50+storyMin*0.50,min*0.68,min*1.35);
       max=clamp(max*0.55+storyMax*0.45,max*0.75,max*1.25);
     }
@@ -201,8 +234,14 @@ function calculate(d){
   if(paid) rows.push({label:'ميزانية إعلانات ممولة',min:paid,mid:paid,max:paid});
   let confidence=55;
   const assumptions=[];
-  confidence+=d.views?15:0; if(!d.views) assumptions.push('لم تُدخل متوسط مشاهدات الفيديو؛ تم الاعتماد أكثر على فئة المتابعين.');
-  confidence+=d.storyViews?7:0; if(d.counts.story>0 && !d.storyViews) assumptions.push('لم تُدخل متوسط مشاهدات Stories؛ تقدير القصص أقل موثوقية.');
+  if(hasVideo(d.counts)){
+    if(validVideoViews) confidence+=15;
+    else assumptions.push('لم تُدخل متوسط مشاهدات الفيديو؛ تم الاعتماد أكثر على فئة المتابعين.');
+  }
+  if(d.counts.story>0){
+    if(validStoryViews) confidence+=7;
+    else assumptions.push('لم تُدخل متوسط مشاهدات Stories؛ تقدير القصص أقل موثوقية.');
+  }
   confidence+=d.engagement?10:0; if(!d.engagement) assumptions.push('نسبة التفاعل غير متوفرة.');
   confidence+=d.audience?10:0;
   confidence+=d.creators<=10?5:2;
@@ -218,7 +257,7 @@ function recommendations(o){
   const d=o.d, list=[];
   if(['sales','leads'].includes(d.goal) && d.counts.story===0 && ['instagram','snapchat','facebook'].includes(d.platform)) list.push('أضف Stories مع رابط أو كود خصم لرفع فرص التحويل.');
   if(d.goal==='awareness' && d.creators===1 && ['nano','micro'].includes(o.tier)) list.push('للوصول الأوسع، وزّع الميزانية على 3–6 مؤثرين بدل الاعتماد على مؤثر واحد.');
-  if(d.views===0) list.push('اطلب متوسط مشاهدات آخر 10 فيديوهات قبل الاتفاق النهائي.');
+  if(hasVideo(d.counts) && d.views===0) list.push('اطلب متوسط مشاهدات آخر 10 فيديوهات قبل الاتفاق النهائي.');
   if(d.audience<40) list.push('نسبة الجمهور المحلي منخفضة؛ لا تدفع سعرًا مرتفعًا قبل التحقق من ملاءمة الجمهور.');
   if(d.usage && d.usageDuration>90) list.push('اختبر حقوق استخدام أقصر أولًا، ثم مدّد المحتوى الفائز فقط.');
   if(d.exclusivity && d.exclusivityDuration>=90) list.push('الحصرية الطويلة مكلفة؛ حصرها في المنافسين المباشرين يخفض الميزانية.');
