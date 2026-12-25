@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" fill="none">
+  <defs>
+    <linearGradient id="line">
+      <stop stop-color="#ffdc99" stop-opacity="0"/>
+      <stop offset=".25" stop-color="#ffdc99"/>
+      <stop offset=".74" stop-color="#ffdc99"/>
+      <stop offset="1" stop-color="#ffdc99" stop-opacity="0"/>
+    </linearGradient>
+    <g id="node" fill="#ffdfa1">
+      <circle r="9" opacity=".17"/><circle r="3"/>
+    </g>
+    <g id="disc">
+      <circle r="35" stroke="#fdd292" stroke-opacity=".22"/>
+      <circle r="29" fill="#131313" fill-opacity=".92" stroke="#fdd292"/>
+    </g>
+  </defs>
+  <g stroke="url(#line)">
+    <path d="M0 188Q100 178 166 121T343 98T515 116T760 10"/>
+    <path opacity=".45" d="M0 109Q88 40 166 121T343 98T515 116T760 100"/>
+    <path opacity=".65" stroke-dasharray="2 5" d="M0 165Q72 98 166 121T343 98T515 116T760 172"/>
+  </g>
+  <use href="#node" x="85" y="165"/>
+  <use href="#node" x="248" y="81"/>
+  <use href="#node" x="427" y="117"/>
+  <use href="#node" x="618" y="89"/>
+  <g transform="translate(166 121)" stroke="#ffdfa1" stroke-width="2.5">
+    <use href="#disc" stroke-width="1"/>
+    <rect x="-13" y="-13" width="26" height="26" rx="8"/>
+    <circle r="6"/><circle cx="7.5" cy="-7.5" r="1.7" fill="#ffdfa1" stroke="none"/>
+  </g>
+  <g transform="translate(343 98)">
+    <use href="#disc"/>
+    <path stroke="#ffdfa1" stroke-width="5" d="M2-14V6a6.3 6.3 0 1 1-5.8-6.3M2-14q.5 10 10 10"/>
+  </g>
+  <g transform="translate(515 116)">
+    <use href="#disc"/>
+    <rect x="-15" y="-10.5" width="30" height="21" rx="6" fill="#ffdfa1"/>
+    <path d="M-3.5-5v10L5 0Z" fill="#161515"/>
+  </g>
+</svg>
