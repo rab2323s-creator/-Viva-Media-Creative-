@@ -124,27 +124,56 @@ function clamp(n, a, b) {
   return Math.min(b, Math.max(a, n));
 }
 
+// The English home shares this controller. Only the Arabic slider scrolls
+// from zero towards negative offsets in Chrome, Edge, Firefox and Safari.
+const rtlServices = viewport?.matches('html[lang="ar"][dir="rtl"] #services #servicesViewport');
+const reducedMotion = rtlServices && window.matchMedia("(prefers-reduced-motion: reduce)");
+let slideWidth = rtlServices ? viewport.getBoundingClientRect().width : 0;
+let targetIndex = null;
+let activeIndex = -1;
+
 function getSlideWidth() {
   if (!viewport) return 0;
-  return viewport.clientWidth; // each slide = 100% width
+  return rtlServices ? slideWidth : viewport.clientWidth; // each slide = 100% width
 }
 
 function getIndexFromScroll() {
   if (!viewport) return 0;
   const w = getSlideWidth();
   if (!w) return 0;
-  return clamp(Math.round(viewport.scrollLeft / w), 0, Math.max(0, slides.length - 1));
+  const offset = rtlServices ? -viewport.scrollLeft : viewport.scrollLeft;
+  return clamp(Math.round(offset / w), 0, Math.max(0, slides.length - 1));
 }
 
-function scrollToIndex(idx) {
+function scrollToIndex(idx, instant = false) {
   if (!viewport) return;
   const w = getSlideWidth();
+  if (rtlServices) {
+    // Replace the current destination instead of queuing clicks during motion.
+    if (!instant && targetIndex === idx) return;
+    targetIndex = idx;
+    viewport.scrollTo({
+      left: -idx * w,
+      behavior: instant || reducedMotion.matches ? "instant" : "smooth"
+    });
+    updateServicesUI();
+    return;
+  }
   viewport.scrollTo({ left: idx * w, behavior: "smooth" });
 }
 
 function updateServicesUI() {
   if (!viewport) return;
   const idx = getIndexFromScroll();
+
+  if (rtlServices) {
+    if (targetIndex !== null && Math.abs(viewport.scrollLeft + targetIndex * slideWidth) <= 1) {
+      targetIndex = null;
+      viewport.classList.remove("is-settling");
+    }
+    if (idx === activeIndex) return;
+    activeIndex = idx;
+  }
 
   // dots
   dots.forEach((d, i) => d.classList.toggle("is-active", i === idx));
@@ -169,20 +198,49 @@ if (viewport) {
   viewport.addEventListener(
     "scroll",
     () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(updateServicesUI);
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        updateServicesUI();
+      });
     },
     { passive: true }
   );
+
+  function resumeNativeScroll() {
+    targetIndex = null;
+    viewport.classList.remove("is-settling");
+  }
 
   // wheel -> horizontal (throttled for smoothness)
   let wheelRAF = 0;
   let wheelAcc = 0;
   let wheelT = 0;
+  let nativeWheelUntil = 0;
 
   viewport.addEventListener(
     "wheel",
     (e) => {
+      if (rtlServices) {
+        if (e.ctrlKey || !e.cancelable || isDown) return;
+        // Keep precision gestures native, including their momentum when
+        // the dominant axis changes. A discrete wheel notch advances one slide.
+        const fine = e.deltaMode === 0 && Math.abs(e.deltaY) < 32;
+        if (e.shiftKey || e.deltaX || fine || e.timeStamp < nativeWheelUntil) {
+          nativeWheelUntil = e.timeStamp + 150;
+          if (e.shiftKey || e.deltaX) resumeNativeScroll();
+          return;
+        }
+        const dir = Math.sign(e.deltaY);
+        const next = (targetIndex ?? getIndexFromScroll()) + dir;
+        if (!dir || next < 0 || next >= slides.length) return;
+        e.preventDefault();
+        // Ignore momentum in the same direction while a slide is moving.
+        if (targetIndex === null || (targetIndex * slideWidth + viewport.scrollLeft) * dir < 0) {
+          scrollToIndex(next);
+        }
+        return;
+      }
       if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
 
       e.preventDefault();
@@ -208,8 +266,8 @@ if (viewport) {
   viewport.addEventListener("keydown", (e) => {
     if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
       e.preventDefault();
-      const dir = e.key === "ArrowRight" ? 1 : -1;
-      const idx = getIndexFromScroll();
+      const dir = e.key === (rtlServices ? "ArrowLeft" : "ArrowRight") ? 1 : -1;
+      const idx = targetIndex ?? getIndexFromScroll();
       scrollToIndex(clamp(idx + dir, 0, Math.max(0, slides.length - 1)));
     }
   });
@@ -221,6 +279,11 @@ if (viewport) {
   let startLeft = 0;
 
   viewport.addEventListener("pointerdown", (e) => {
+    // Leave touch panning, vertical scrolling and taps to the browser.
+    if (rtlServices && e.pointerType !== "mouse") {
+      resumeNativeScroll();
+      return;
+    }
     // Left click / primary touch only
     if (e.button !== 0) return;
 
@@ -230,7 +293,7 @@ if (viewport) {
     isDown = true;
     moved = false;
     startX = e.clientX;
-    startLeft = viewport.scrollLeft;
+    if (!rtlServices) startLeft = viewport.scrollLeft;
   });
 
   viewport.addEventListener("pointermove", (e) => {
@@ -242,6 +305,12 @@ if (viewport) {
     if (!moved && Math.abs(dx) < 6) return;
 
     if (!moved) {
+      if (rtlServices) {
+        targetIndex = null;
+        startLeft = viewport.scrollLeft;
+        // Keep snap off through the final alignment, then restore it in sync.
+        viewport.classList.add("is-settling");
+      }
       moved = true;
       viewport.classList.add("is-dragging");
       viewport.setPointerCapture?.(e.pointerId);
@@ -267,22 +336,31 @@ if (viewport) {
 
   viewport.addEventListener("pointerup", endDrag);
   viewport.addEventListener("pointercancel", endDrag);
+  if (rtlServices) viewport.addEventListener("lostpointercapture", endDrag);
   viewport.addEventListener("pointerleave", endDrag);
 }
 
 // arrows
 prevBtn?.addEventListener("click", () => {
-  const idx = getIndexFromScroll();
+  const idx = targetIndex ?? getIndexFromScroll();
   scrollToIndex(clamp(idx - 1, 0, Math.max(0, slides.length - 1)));
 });
 nextBtn?.addEventListener("click", () => {
-  const idx = getIndexFromScroll();
+  const idx = targetIndex ?? getIndexFromScroll();
   scrollToIndex(clamp(idx + 1, 0, Math.max(0, slides.length - 1)));
 });
 
 // on resize keep correct snap
 window.addEventListener("resize", () => {
   if (!viewport) return;
+  if (rtlServices) {
+    const width = viewport.getBoundingClientRect().width;
+    if (width && width !== slideWidth) {
+      slideWidth = width;
+      scrollToIndex(targetIndex ?? activeIndex, true);
+    }
+    return;
+  }
   const idx = getIndexFromScroll();
   viewport.scrollLeft = idx * getSlideWidth();
   updateServicesUI();
