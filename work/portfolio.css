@@ -1,0 +1,353 @@
+@font-face {
+  font-family: Kufi;
+  src: url(/services/personal-brand-management/noto-kufi-arabic.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Manrope;
+  unicode-range: U+0000-00FF;
+  src: url(/en/services/edition/manrope.woff2) format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --ink: #090a0b;
+  --paper: #fcfaf4;
+  --gold: #efc783;
+  --soft: #c4c3bf;
+  --line: #ffffff29;
+  --edge: max(5vw, (100vw - 1500px) / 2);
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, p, figure { margin: 0 }
+body {
+  font: 400 16px/1.95 Manrope, Kufi, Arial, sans-serif;
+  color: var(--paper);
+  background: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+[hidden] { display: none !important }
+.sr, .symbols { width: 1px; height: 1px; position: absolute; overflow: hidden; clip-path: inset(50%) }
+.skip { position: fixed; top: -200px; right: 12px; background: var(--gold); color: var(--ink); padding: 8px; z-index: 4 }
+.skip:focus { top: 8px }
+:focus-visible { outline: 3px solid #60bdfb; outline-offset: 3px }
+::selection { background: var(--gold); color: var(--ink) }
+a, button, select { font: inherit; color: inherit; text-decoration: none }
+button, summary, select { cursor: pointer }
+button { border: 0; padding: 0; background: none }
+img, svg { display: block }
+svg {
+  width: 21px; height: 21px; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 1.65;
+  stroke-linejoin: round; stroke-linecap: round;
+}
+h2 { font-size: clamp(30px, 3.5vw, 58px); line-height: 1.55 }
+p { color: var(--soft) }
+em { color: var(--gold); font-style: normal }
+.wrap { margin-inline: var(--edge) }
+.bar, nav, .brand, .actions, .links, .tools, .services, .status, #context, .controls, .caption, .position, .evidence, footer .wrap {
+  display: flex; align-items: center;
+}
+.bar, .tools, footer .wrap { justify-content: space-between }
+.pill, .text-link, .language, .read, #refine {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 12px; font-size: 14px; font-weight: 650; min-height: 46px;
+}
+.pill { color: var(--ink); background: var(--gold); padding: 12px 24px; border-radius: 40px }
+.outline { color: var(--gold); background: transparent; padding: 6px 21px; border: 1px solid #efc78394 }
+.text-link svg { color: var(--gold) }
+.links { gap: clamp(20px, 2.4vw, 44px); flex-wrap: wrap }
+header { position: relative; z-index: 2; border-bottom: 1px solid var(--line) }
+.bar { min-height: clamp(78px, 6vw, 94px); gap: 12px }
+.brand { gap: 10px; font: 800 17px/1.3 Manrope, sans-serif }
+.brand img { width: 52px; height: auto; border-radius: 50% }
+.brand small { display: block; font-size: 11px; letter-spacing: .29em; text-transform: uppercase; color: var(--gold) }
+nav { gap: clamp(20px, 2.6vw, 50px); font-weight: 550; font-size: 14px }
+nav a[aria-current] { color: var(--gold); position: relative }
+nav a[aria-current]::after {
+  content: ""; height: 2px; position: absolute; inset: auto 15% -7px; background: currentColor;
+}
+.actions { gap: 24px }
+.language { font-size: 13px; gap: 7px }
+.language svg { width: 18px }
+#menu { display: none }
+
+/* The result sits on the same link as the image. */
+.cover { position: relative; isolation: isolate; border-bottom: 1px solid var(--line) }
+.lead {
+  width: min(45%, 715px); min-height: clamp(460px, 38vw, 630px);
+  display: grid; align-content: center; gap: clamp(22px, 2vw, 38px);
+  padding-block: 45px;
+}
+.kicker { font-size: 14px; font-weight: 600; color: var(--gold); display: flex; gap: 14px; align-items: center }
+.kicker::before { content: ""; width: 42px; height: 1px; background: currentColor }
+h1 strong {
+  display: block; font-size: clamp(44px, 4.65vw, 78px);
+  font-weight: 800; line-height: 1.49; margin: .23em 0;
+}
+.intro { display: block; font-size: clamp(16px, 1.26vw, 21px); line-height: 2; font-weight: 450; color: #deddd9; max-width: 31em }
+.reel { position: absolute; left: 0; inset-block: 0; width: 50%; z-index: -1 }
+.frame, .frame img, .frame::after { position: absolute; inset: 0 }
+.frame img, .frame::after { width: 135%; height: 100%; right: auto; object-fit: cover; object-position: 45% 54% }
+.frame::after {
+  content: "";
+  background: linear-gradient(90deg, transparent 37%, #090a0b38 53%, var(--ink) 91%),
+              linear-gradient(0deg, #030405ee, #05050582 17%, transparent 44%);
+}
+.frame:focus-visible { outline-offset: -5px }
+.caption {
+  position: absolute; bottom: 30px; left: var(--edge); z-index: 1;
+  direction: ltr; gap: 18px; font-weight: 650; line-height: 1.6; font-size: 15px;
+}
+.caption b { font-size: clamp(43px, 4.4vw, 76px); line-height: 1; letter-spacing: -.055em; font-weight: 550; color: var(--gold) }
+.caption span { direction: rtl; text-align: left; border-left: 1px solid #ffffff70; padding-left: 17px }
+.caption small { display: block; color: #e6e3dd; font-weight: 450; margin-top: 4px }
+.caption svg { transform: scaleX(-1) }
+.controls { position: absolute; z-index: 1; left: var(--edge); top: 30px; gap: 9px; direction: ltr }
+.controls button {
+  background: #0708088c; width: 44px; height: 44px; border: 1px solid #ffffff70; border-radius: 50%;
+  display: grid; place-items: center;
+}
+.controls button:nth-child(2) svg { transform: rotate(180deg) }
+.position { margin-left: 10px; gap: 11px; font: 600 13px Manrope; text-shadow: 0 1px 5px #000 }
+.position i { height: 2px; width: 72px; background: #ffffff6b }
+.position i::before { content: ""; display: block; background: var(--gold); height: 100%; transform: scaleX(var(--progress)); transform-origin: left }
+
+/* Allow offscreen sections to defer layout without hiding their content. */
+.columns, .final { content-visibility: auto; contain-intrinsic-block-size: auto 620px }
+@media (max-width: 680px) {
+  .project { content-visibility: auto; contain-intrinsic-block-size: auto 600px }
+}
+
+/* Directory */
+.directory:focus { outline: none }
+.tools { gap: 16px; border-bottom: 1px solid var(--line) }
+.services { gap: 0 clamp(26px, 3.5vw, 70px); flex-wrap: wrap }
+.services button {
+  color: var(--soft); font-weight: 550; font-size: clamp(14px, 1.1vw, 18px);
+  min-height: 86px; position: relative; text-align: start;
+}
+.services small { margin-inline-start: 4px; font: 600 .82em Manrope; vertical-align: super }
+.services [aria-pressed=true] { color: var(--gold) }
+.services [aria-pressed=true]::after { content: ""; position: absolute; inset: auto 0 -1px; height: 3px; background: var(--gold) }
+#refine { border: 1px solid #ffffff45; border-radius: 40px; padding: 4px 20px; font-size: 13px; flex-shrink: 0 }
+#refine.selected, #refine[aria-expanded=true] { color: var(--gold); border-color: currentColor }
+#facets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; padding: 24px 0; border-bottom: 1px solid var(--line) }
+label { font-size: 13px; color: var(--soft); min-width: 0 }
+select { display: block; margin-top: 5px; background: #161718; border: 1px solid #ffffff45; padding: 10px; width: 100%; border-radius: 6px; color: white; font-size: 14px }
+select:has(option:checked:not([value=""])) { border-color: var(--gold) }
+.status { min-height: 68px; gap: 4px 16px; color: var(--soft); font-size: 13px; flex-wrap: wrap }
+.status button { color: var(--gold); text-decoration: underline; text-underline-offset: 5px; min-height: 44px }
+.disclaimer { margin-inline-start: auto; color: #aeada9; font-size: 12px }
+#active, #context a:first-of-type { color: var(--gold) }
+#context { gap: 8px 26px; flex-wrap: wrap; margin-bottom: 26px; font-size: 14px }
+#context a { border-bottom: 1px solid currentColor }
+#empty { padding: 7vw 0 }
+#empty p { margin: 12px 0 22px }
+#projects { display: flex; flex-wrap: wrap; gap: 64px clamp(20px, 2.2vw, 42px) }
+/* Short rows expand after filtering. A project with a row to itself splits into two columns. */
+.project {
+  flex: 1 1 30%; display: grid; position: relative; min-width: 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  grid-template-rows: min-content 1fr; column-gap: 3vw;
+}
+.project:not(.feature) .art { width: 100% }
+.project:focus-within { outline: 2px solid #60bdfb; outline-offset: 4px }
+.art { position: relative; aspect-ratio: 1.43; overflow: hidden; border-radius: 12px; background: #1d1b18 }
+.art img { width: 100%; height: 100%; object-fit: cover; position: absolute }
+.art span, .art b { position: absolute; top: 18px; font-size: 12px; font-weight: 550 }
+.art span { right: 16px; padding: 4px 14px; border-radius: 30px; background: #090a0bd9; border: 1px solid #ffffff40 }
+.art b { left: 18px; font-size: 16px; text-shadow: 0 1px 6px #000, 0 0 8px #000 }
+.story { display: flex; flex-direction: column; flex: 1; align-items: start; padding-top: 21px }
+.story h3 { font-size: clamp(18px, 1.45vw, 25px); line-height: 1.82; margin: 9px 0 }
+.story a::after { content: ""; position: absolute; inset: 0; z-index: 1 }
+.story p { font-size: clamp(14px, 1.02vw, 17px) }
+.story .meta { font-size: 12px; color: var(--gold) }
+.story h3 + p { padding-bottom: 20px; margin-bottom: auto }
+.evidence { width: 100%; border-top: 1px solid var(--line); padding-block: 17px 10px; gap: 18px }
+.evidence b { color: var(--gold); font-weight: 500; font-size: clamp(33px, 2.8vw, 50px); letter-spacing: -.05em; line-height: 1; white-space: nowrap }
+.evidence small { display: block; color: var(--soft); font-size: 11px }
+.evidence p { color: inherit; font-size: 13px }
+.read { color: var(--gold); font-size: 13px }
+.feature {
+  flex-basis: 100%; gap: 0; grid-template: auto / 1fr 1fr; overflow: hidden;
+  color: var(--ink); background: #f3ecdf; border-radius: 12px;
+  --soft: #44413b; --gold: #774a0e; --line: #0003;
+}
+.feature .art { aspect-ratio: auto; border-radius: 0; color: white }
+.feature .story { padding: clamp(26px, 3.3vw, 60px) }
+.feature h3 { font-size: clamp(22px, 1.95vw, 32px) }
+.feature .evidence b { font-size: clamp(44px, 5vw, 84px) }
+#luxury-restaurant-influencer-campaign-dubai { background: #191818; color: var(--paper); --gold: #efc783; --soft: #ccc6bc; --line: #ffffff30 }
+#luxury-restaurant-influencer-campaign-dubai .art { order: 1 }
+figure { margin: 4px 0 24px; width: 100%; font-size: 13px; font-weight: 600 }
+figcaption { margin-bottom: 8px }
+figure div { display: grid; grid-template-columns: 90px 1fr 30px; align-items: center; gap: 12px }
+figure i { height: 10px; background: #bf9048 }
+figure div:last-child i { background: var(--ink) }
+figure b { font-size: 19px; text-align: end }
+.bridge { margin: 7vw auto; max-width: 760px; text-align: center; padding: 22px 0 }
+.bridge h2 { font-size: clamp(24px, 2.4vw, 40px) }
+.bridge p { margin: 16px auto; max-width: 610px }
+.guide { background: #f3ecdf; color: var(--ink); --soft: #44413b; --gold: #774a0e; --line: #21180a40 }
+.columns, .final { display: grid; grid-template-columns: 2fr 3fr; gap: 7vw; padding-block: clamp(58px, 7vw, 122px) }
+.columns h2, .final h2 { margin: 20px 0 }
+.columns .text-link { margin-top: 20px }
+details { border-bottom: 1px solid var(--line); padding-block: 20px }
+details:first-child { border-top: 1px solid var(--line) }
+summary { display: flex; justify-content: space-between; gap: 20px; font-size: clamp(16px, 1.4vw, 24px); font-weight: 700; list-style: none }
+summary::-webkit-details-marker { display: none }
+summary::after { content: "+"; color: var(--gold); font: 400 28px Manrope }
+details[open] summary::after { content: "−" }
+.notes p, .final p { margin-top: 16px; line-height: 2.1 }
+.notes a { color: var(--gold); background: #f3ecdf; text-decoration: underline; text-underline-offset: 6px; font-weight: 650 }
+.notes details > a { display: inline-block; margin-block: 20px 8px; font-size: 14px }
+.final { align-items: center }
+.final h2 { font-size: clamp(40px, 5vw, 86px); line-height: 1.45 }
+.final h3 { font-size: clamp(18px, 1.55vw, 28px) }
+.final p + h3 { margin-top: 28px }
+footer { border-top: 1px solid var(--line) }
+footer .wrap { flex-wrap: wrap; padding-block: 40px; gap: 28px }
+footer nav { font-size: 13px; color: var(--soft); gap: 20px; flex-wrap: wrap }
+@media (hover: hover) {
+  nav a:hover, .text-link:hover, .services button:hover, .frame:hover .caption, .project:hover h3, summary:hover { color: var(--gold) }
+  .pill:hover, .controls button:hover, #refine:hover { background: var(--paper); color: var(--ink) }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .art img { transition: transform .6s ease }
+  .project:hover img { transform: scale(1.045) }
+  a, button, .story h3 { transition: color .2s, background-color .2s }
+  .position i::before { transition: transform .3s }
+}
+@media (max-width: 1100px) {
+  :root { --edge: 4vw }
+  .services { gap: 0 20px }
+  .lead { width: 48% }
+  .links { gap: 16px }
+  .pill, .text-link { font-size: 13px; gap: 8px }
+  .pill { padding-inline: 16px }
+  .caption { gap: 12px; font-size: 14px }
+  .caption span { padding-left: 12px }
+  nav { gap: 16px; font-size: 13px }
+  .actions { gap: 14px }
+}
+@media (max-width: 1000px) {
+  #projects { gap: 40px 24px }
+  .project:not(.feature) { flex-basis: 45% }
+  .services { flex: 1; justify-content: space-between }
+  .services button { font-size: 13px }
+  #refine { font-size: 12px; padding-inline: 12px }
+  .lead { width: 46%; min-height: 440px; padding-block: 32px }
+  .links { gap: 4px 16px }
+  .intro { font-size: 15px }
+  h1 strong { font-size: 4.65vw }
+  .bar { flex-wrap: wrap }
+  #menu:not([hidden]) { display: grid; place-items: center; width: 42px; height: 46px }
+  .bar nav { order: 1; width: 100%; flex-wrap: wrap; padding-bottom: 20px }
+  .bar:has(#menu:not([hidden])) nav:not(.open) { display: none }
+  .bar:has(#menu:not([hidden])) nav.open { display: grid; position: absolute; top: 100%; right: 0; padding: 14px var(--edge); gap: 0; background: var(--ink); box-shadow: 0 25px 35px #0006 }
+  .bar nav a { padding-block: 10px }
+  nav a[aria-current]::after { display: none }
+  .columns, .final { gap: 5vw }
+}
+@media (max-width: 900px) {
+  .tools { flex-wrap: wrap; gap: 0; position: relative; border: 0 }
+  .services { flex-basis: 100%; border-bottom: 1px solid var(--line); gap: 0 10px }
+  .services button { min-height: 68px }
+  #refine { position: absolute; top: calc(100% + 13px); left: 0; gap: 8px; min-height: 42px }
+  .status { padding: 14px 0; padding-left: 154px; font-size: 12px }
+  .disclaimer { margin: 0; width: 100%; font-size: 11px }
+  #facets { padding-top: 22px; margin-top: 62px }
+  #facets:not([hidden]) + .status:has(#active:not(:empty)) { padding-left: 0 }
+  .caption svg { display: none }
+  .caption { font-size: 13px }
+  .caption b { font-size: 36px }
+}
+@media (max-width: 760px) {
+  :root { --edge: 5vw }
+  .bar { min-height: 64px }
+  .brand { font-size: 14px; gap: 6px }
+  .brand img { width: 42px }
+  .brand small { font-size: 9px }
+  .actions { gap: 10px }
+  .outline { display: none }
+  .cover { display: flex; flex-direction: column }
+  .lead { width: auto; min-height: 0; gap: 12px; padding: 24px 0 0; z-index: 1 }
+  .kicker { font-size: 12px; gap: 8px }
+  .kicker::before { width: 28px }
+  h1 strong { font-size: clamp(31px, 8.3vw, 46px); line-height: 1.42; margin-block: .2em }
+  .intro { font-size: 14px; line-height: 1.9; max-width: 38em }
+  .links { gap: 16px }
+  .lead .pill, .lead .text-link { font-size: clamp(11px, 2.95vw, 14px); gap: 6px }
+  .lead .pill { padding: 8px 14px }
+  .links svg { width: 17px }
+  .reel { position: relative; width: 100%; height: clamp(225px, 64vw, 320px); margin-top: -6px }
+  .frame img, .frame::after { width: 100%; object-position: center 54% }
+  .frame::after { background: linear-gradient(0deg,#060606f7, #06060680 21%, transparent 42%, transparent 68%, var(--ink)) }
+  .controls { top: 26px; bottom: auto; gap: 6px }
+  .controls button { width: 42px; height: 42px }
+  .position, .caption svg { display: none }
+  .caption { bottom: 15px; right: var(--edge); left: auto; gap: 10px; font-size: 12px; direction: rtl }
+  .caption span { border: 0; padding: 0; text-align: right }
+  .caption small { margin-top: 2px; font-size: 10px }
+  .caption b { font-size: clamp(34px, 9vw, 44px) }
+  .feature { grid-template-columns: 1fr }
+  .feature .art { aspect-ratio: 1.8 }
+  #luxury-restaurant-influencer-campaign-dubai .art { order: 0 }
+  .columns, .final { grid-template-columns: 1fr; gap: 30px }
+  .columns h2 br, .final h2 br { display: none }
+
+  .bridge { margin-block: 42px }
+  .bridge p, .guide p, .final p { font-size: 15px }
+}
+@media (max-width: 680px) {
+  .project:not(.feature) { flex-basis: 100% }
+  .services { display: grid; grid-template-columns: auto auto; gap: 0 12px; padding: 12px 0 }
+  .services button { min-height: 45px; font-size: clamp(11px, 3.08vw, 14px); border-bottom: 1px solid var(--line) }
+  .services small { margin-inline-start: 1px }
+  .services [aria-pressed=true]::after { height: 2px }
+  #facets { grid-template-columns: 1fr; gap: 12px }
+  #refine { min-height: 42px; top: calc(100% + 14px); font-size: 11px }
+  .status { padding-left: 128px; gap: 3px 8px }
+  .disclaimer { font-size: 10px }
+  #context { font-size: 13px }
+  #context strong { width: 100% }
+  .feature .story { padding: 18px }
+  .feature h3 { font-size: 18px }
+  .art { aspect-ratio: 1.58 }
+  .art span, .art b { top: 12px }
+  .art span { right: 12px; font-size: 11px }
+  .story { padding-top: 16px }
+  .story .meta { font-size: 11px }
+  .story h3 + p { padding-bottom: 14px }
+  .evidence { padding-bottom: 2px }
+  .story h3 { margin: 6px 0 }
+}
+@media (max-width: 380px) {
+  .lead .links { gap: 8px }
+  .lead .pill { padding-inline: 9px }
+  .lead .text-link svg { display: none }
+  .caption { font-size: 12px; gap: 8px }
+  .caption small { font-size: 10px }
+  .caption b { font-size: 30px }
+  .services button { font-size: 10.5px }
+}
+
+@media (max-width: 760px) and (max-height: 720px) {
+  .lead { padding-top: 16px }
+  .reel { height: 205px }
+  h1 strong { font-size: 30px }
+  .services { padding-block: 4px }
+}
+
+@media (max-width: 760px) and (max-height: 640px) {
+  .bar { min-height: 54px }
+  .lead { padding-top: 8px; gap: 6px }
+  h1 strong { font-size: 26px; line-height: 1.35 }
+  .intro { font-size: 12px }
+  .reel { height: 174px }
+  .controls { top: 16px }
+}
