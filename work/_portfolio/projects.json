@@ -1,0 +1,378 @@
+[
+  {
+    "id": "beauty-influencer-campaign-dubai",
+    "title": "6 مؤثرين لإطلاق عطر في دبي مول: من الانتشار إلى الشراء.",
+    "services": [
+      "influencer-marketing"
+    ],
+    "markets": [
+      "ae"
+    ],
+    "location": "دبي مول",
+    "industry": "beauty",
+    "goals": [
+      "launch",
+      "awareness",
+      "sales"
+    ],
+    "image": "perfume",
+    "alt": "زجاجة عطر وسط رذاذ ذهبي",
+    "duration": "",
+    "summary": "كيف يختبر المتابع عطراً من خلف الشاشة؟ جمعنا بين تغطية الحدث ومراجعات متخصصة تصف التجربة وتدلّ الجمهور على الفروع والمتجر الإلكتروني.",
+    "evidence": {
+      "type": "تنفيذ",
+      "value": "3 + 3",
+      "label": "ثلاثة للانتشار وثلاثة للتجربة والتخصص"
+    },
+    "featured": false
+  },
+  {
+    "id": "seo-ecommerce-architecture",
+    "title": "إعادة هيكلة متجر إلكتروني ليظهر على نوايا البحث التي تقود إلى الشراء.",
+    "services": [
+      "seo"
+    ],
+    "markets": [
+      "sa"
+    ],
+    "location": "السعودية",
+    "industry": "commerce",
+    "goals": [
+      "sales",
+      "search"
+    ],
+    "image": "fashion",
+    "alt": "مجموعة عبايات في متجر أزياء",
+    "duration": "6 أشهر",
+    "summary": "كان المتسوق يبحث عن قطعة بعينها ويصل إلى فئة أوسع من حاجته. أعدنا ترتيب أقسام الأزياء وصفحات المنتجات وضبطنا ما يدخل فهرس Google.",
+    "evidence": {
+      "type": "نتيجة",
+      "value": "+39.3%",
+      "label": "نمو الإيرادات العضوية الشهرية بعد 6 أشهر"
+    },
+    "featured": false
+  },
+  {
+    "id": "personal-brand-public-figure",
+    "title": "إعادة بناء حضور شخصية عامة حول هوية أوضح ونظام محتوى ثابت.",
+    "services": [
+      "celebrity-management"
+    ],
+    "markets": [
+      "gulf"
+    ],
+    "location": "الخليج",
+    "industry": "public",
+    "goals": [
+      "brand",
+      "awareness"
+    ],
+    "image": "studio",
+    "alt": "ميكروفون في استوديو إخباري",
+    "duration": "6 أشهر",
+    "summary": "ارتبط اسم المذيع ببرنامجه. اختبرنا ست زوايا في الشهر الأول، ثم مزجنا القصص الشخصية بالكواليس حتى يجد المتابع سبباً للعودة بين الحلقات.",
+    "evidence": {
+      "type": "إشارة نوعية",
+      "value": "",
+      "label": "بدأ الجمهور يسأل عن المذيع واختياراته في التعليقات"
+    },
+    "featured": false
+  },
+  {
+    "id": "seo-migration-technical",
+    "title": "سيو شركات المقاولات في السعودية: نمو النقرات 225% بعد انتقال الموقع",
+    "services": [
+      "seo"
+    ],
+    "markets": [
+      "sa"
+    ],
+    "location": "الخبر، السعودية",
+    "industry": "industry",
+    "goals": [
+      "search",
+      "leads"
+    ],
+    "image": "construction",
+    "alt": "رافعات ومبنى قيد الإنشاء عند الغروب",
+    "duration": "بدأ في 23 أغسطس 2025",
+    "summary": "هدّد تغيير بنية الموقع بفقدان زيارات صفحات الخدمات. راجعنا الروابط القديمة ووجهاتها الجديدة وتابعنا الفهرسة في Google Search Console. تقدّمت سبع صفحات خدمات إلى نطاق أول عشر صفحات من نتائج البحث.",
+    "evidence": {
+      "type": "نتيجة",
+      "value": "+101.3%",
+      "label": "نمو متوسط الظهور اليومي من 1,590 إلى 3,200 عند التسليم"
+    },
+    "featured": true,
+    "clicks": [
+      [
+        "قبل الانتقال",
+        12
+      ],
+      [
+        "عند التسليم",
+        39
+      ]
+    ]
+  },
+  {
+    "id": "influencer-app-acquisition",
+    "title": "ربط محتوى المؤثرين بمسار تحميل واستخدام تطبيق بدل الاكتفاء بالوعي.",
+    "services": [
+      "influencer-marketing"
+    ],
+    "markets": [
+      "sa",
+      "ae",
+      "eg"
+    ],
+    "location": "السعودية والإمارات ومصر",
+    "industry": "apps",
+    "goals": [
+      "acquisition",
+      "bookings"
+    ],
+    "image": "travel",
+    "alt": "ساحل وجناح طائرة من نافذة المسافر",
+    "duration": "",
+    "summary": "قدّم 32 مؤثراً تجربة تخطيط الرحلة بلغة كل سوق. تتبّعنا الانتقال من 8 ملايين مشاهدة إلى 80 ألف زيارة لصفحة التطبيق و24 ألف تحميل و16 ألف تسجيل.",
+    "evidence": {
+      "type": "نتيجة",
+      "value": "2,400",
+      "label": "حجز أول ضمن إجمالي الحملة في الأسواق الثلاثة"
+    },
+    "featured": false
+  },
+  {
+    "id": "personal-brand-lifestyle-creator",
+    "title": "تنظيم حضور صانع محتوى Lifestyle ليصبح علامة يمكن للبراندات الوثوق بها.",
+    "services": [
+      "celebrity-management"
+    ],
+    "markets": [
+      "ae"
+    ],
+    "location": "دبي، الإمارات",
+    "industry": "public",
+    "goals": [
+      "brand",
+      "awareness"
+    ],
+    "image": "creator",
+    "alt": "صانعة محتوى تطل على أفق دبي",
+    "duration": "3 أشهر",
+    "summary": "كان الانتشار واسعاً، لكن هوية الشريك المناسب غامضة. حافظنا على عفوية صانعة المحتوى واخترنا موضوعات تعكس أسلوب الحياة الذي يهم العلامة المستهدفة.",
+    "evidence": {
+      "type": "نتيجة نوعية",
+      "value": "",
+      "label": "تلقّت عرضاً من العلامة المستهدفة بعد ثلاثة أشهر"
+    },
+    "featured": false
+  },
+  {
+    "id": "skincare-influencer-campaign-saudi",
+    "title": "إطلاق منتج عبر مزيج مؤثرين يغطّي الوعي والتجربة والتحويل.",
+    "services": [
+      "influencer-marketing"
+    ],
+    "markets": [
+      "sa"
+    ],
+    "location": "السعودية",
+    "industry": "beauty",
+    "goals": [
+      "launch",
+      "sales",
+      "awareness"
+    ],
+    "image": "skin",
+    "alt": "عبوة عناية بالبشرة وسط انعكاسات الماء",
+    "duration": "25 يوماً للقياس",
+    "summary": "احتاج السعر المرتفع إلى تفسير. وزّعنا الأدوار بين ست مؤثرات، من التعريف بالمنتج الطبيعي إلى شرح استخدامه وتجربته، مع مسار واضح للشراء.",
+    "evidence": {
+      "type": "نتيجة",
+      "value": "45%",
+      "label": "من الدفعة الأولى بيعت خلال 25 يوماً بمساهمة الحملة"
+    },
+    "featured": false
+  },
+  {
+    "id": "luxury-restaurant-influencer-campaign-dubai",
+    "title": "حملة تسويق مطعم فاخر في دبي عبر 15 مؤثرًا: زيادة الحجوزات 30% خلال الشهر الثاني.",
+    "services": [
+      "influencer-marketing"
+    ],
+    "markets": [
+      "ae"
+    ],
+    "location": "دبي مارينا",
+    "industry": "hospitality",
+    "goals": [
+      "bookings"
+    ],
+    "image": "marina",
+    "alt": "طاهٍ يضع اللمسة الأخيرة على طبق أمام أفق دبي مارينا",
+    "duration": "أكتوبر – ديسمبر 2025",
+    "summary": "لماذا تراجعت الحجوزات؟ فحصنا بيانات ستة أشهر، ثم وزّعنا زيارات 15 مؤثراً على ثلاث مراحل أظهرت قيمة التجربة ومناسبات الزيارة، وسجّل المطعم بعد الشهر الثاني 12 حجزاً لأعياد الميلاد في مساحة المناسبات.",
+    "evidence": {
+      "type": "نتيجة",
+      "value": "+30%",
+      "label": "زيادة الحجوزات في نوفمبر 2025، الشهر الثاني من الحملة"
+    },
+    "featured": true
+  },
+  {
+    "id": "restaurant-influencer-campaign-saudi-arabia",
+    "title": "حملة مؤثرين لافتتاح مطعم في السعودية: 12 مؤثرًا لزيادة الزيارات والحجوزات.",
+    "services": [
+      "influencer-marketing"
+    ],
+    "markets": [
+      "sa"
+    ],
+    "location": "السعودية",
+    "industry": "hospitality",
+    "goals": [
+      "bookings",
+      "awareness"
+    ],
+    "image": "opening",
+    "alt": "صالة مطعم بإضاءة دافئة وأقواس معمارية",
+    "duration": "",
+    "summary": "من يستطيع زيارة المطعم فعلاً؟ جمعنا بين أسماء واسعة الانتشار ومراجعي الطعام وصنّاع محتوى محليين يصلون إلى سكان المنطقة القادرين على الحجز.",
+    "evidence": {
+      "type": "تنفيذ",
+      "value": "12",
+      "label": "مؤثراً موزّعين على ثلاث مجموعات"
+    },
+    "featured": false
+  },
+  {
+    "id": "personal-brand-expert",
+    "title": "تحويل خبرة مهنية إلى علامة شخصية يمكن متابعتها وفهمها بسهولة.",
+    "services": [
+      "celebrity-management"
+    ],
+    "markets": [
+      "sa"
+    ],
+    "location": "السعودية",
+    "industry": "public",
+    "goals": [
+      "brand",
+      "search"
+    ],
+    "image": "expert",
+    "alt": "مستشار في مكتبه أمام أفق الرياض",
+    "duration": "6 أشهر",
+    "summary": "توزعت خبرة المستشار بين شركات ومنصات عدة. ربطنا المحتوى المهني ونتائج البحث باسمه، وتابعنا ما يحفظه الجمهور وما يبحث عنه مباشرة.",
+    "evidence": {
+      "type": "مؤشر متابعة",
+      "value": "",
+      "label": "البحث عن الاسم والوصول المباشر إلى الخبير"
+    },
+    "featured": false
+  },
+  {
+    "id": "industrial-seo-lead-generation",
+    "title": "بناء سلطة بحثية لشركة B2B حول مشكلات يطرحها العميل قبل التواصل مع المبيعات.",
+    "services": [
+      "seo"
+    ],
+    "markets": [
+      "gulf"
+    ],
+    "location": "الخليج",
+    "industry": "industry",
+    "goals": [
+      "leads",
+      "search"
+    ],
+    "image": "industrial",
+    "alt": "ذراع آلية تلحم عارضة فولاذية",
+    "duration": "حتى 90 يوماً",
+    "summary": "كان المشتري الصناعي يحتاج إلى حل محدد قبل طلب عرض سعر. ربطنا استعلاماته بصفحات الخدمات وقسنا التواصل عبر النماذج والمكالمات وواتساب.",
+    "evidence": {
+      "type": "إشارة مبكرة",
+      "value": "",
+      "label": "تحسّن الظهور في موضوعات تجارية خلال نحو 60 يوماً"
+    },
+    "featured": false
+  },
+  {
+    "id": "influencer-ramadan-campaign",
+    "title": "حملة موسمية مبنية على لحظات رمضان لا على كثرة المنشورات.",
+    "services": [
+      "influencer-marketing"
+    ],
+    "markets": [
+      "sa"
+    ],
+    "location": "السعودية",
+    "industry": "drinks",
+    "goals": [
+      "launch",
+      "awareness"
+    ],
+    "image": "citrus",
+    "alt": "مشروب حمضيات على مائدة رمضانية",
+    "duration": "رمضان",
+    "summary": "لإطلاق مشروب في السعودية، ربطنا أفكار المحتوى بلحظات الاستخدام على المائدة. اقتصر دور فيفا على اختيار المؤثرين وتطوير الأفكار.",
+    "evidence": {
+      "type": "نطاق العمل",
+      "value": "14",
+      "label": "مؤثراً سعودياً ضمن تشكيلة الإطلاق"
+    },
+    "featured": false
+  },
+  {
+    "id": "seo-local-service-uae",
+    "title": "بناء حضور بحث محلي لخدمة تعتمد على العملاء داخل مدينة محددة.",
+    "services": [
+      "seo"
+    ],
+    "markets": [
+      "ae"
+    ],
+    "location": "جميرا، دبي",
+    "industry": "local",
+    "goals": [
+      "search",
+      "bookings"
+    ],
+    "image": "clinic",
+    "alt": "غرفة علاج في عيادة أسنان بدبي",
+    "duration": "6 أشهر",
+    "summary": "كان من الصعب العثور على العيادة عند البحث عن علاج محدد. درسنا خمسة منافسين وأنشأنا صفحات مستقلة للخدمات وربطنا خرائط Google بمسار طلب الموعد.",
+    "evidence": {
+      "type": "تنفيذ",
+      "value": "8",
+      "label": "صفحات خدمات يدعمها 12 مقالاً طبياً"
+    },
+    "featured": false
+  },
+  {
+    "id": "seo-content-hub",
+    "title": "تحويل مكتبة محتوى مشتتة إلى مركز معرفة يراكم الظهور بدل أن ينافس نفسه.",
+    "services": [
+      "seo"
+    ],
+    "markets": [
+      "me"
+    ],
+    "location": "الشرق الأوسط",
+    "industry": "content",
+    "goals": [
+      "search"
+    ],
+    "image": "archive",
+    "alt": "آلة كاتبة وورقة في ضوء جانبي",
+    "duration": "12 شهراً",
+    "summary": "كانت مقالات الأرشيف تتنافس على السؤال نفسه. صنّفنا الصفحات حسب الأداء، ودمجنا المتشابه، وربطنا كل مجموعة بصفحة رئيسية مع جدول للتحديث.",
+    "evidence": {
+      "type": "محور العمل",
+      "value": "",
+      "label": "تحسين الفهرسة وتقليل التنافس بين الصفحات"
+    },
+    "featured": false
+  }
+]
