@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 480" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="thread">
+      <stop stop-color="#b47021"/>
+      <stop offset=".18" stop-color="#ffdea0"/>
+      <stop offset=".33" stop-color="#a35912" stop-opacity=".5"/>
+      <stop offset=".49" stop-color="#fff5bf"/>
+      <stop offset=".68" stop-color="#aa6925" stop-opacity=".7"/>
+      <stop offset=".875" stop-color="#ffda88"/>
+      <stop offset="1" stop-color="#ae6717"/>
+    </linearGradient>
+    <radialGradient id="haze">
+      <stop stop-color="#ffc465" stop-opacity=".68"/>
+      <stop offset=".18" stop-color="#d7851f" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#834000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="light">
+      <stop stop-color="#fffce1"/>
+      <stop offset=".08" stop-color="#ffedb3"/>
+      <stop offset=".24" stop-color="#ffb135" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#ff9708" stop-opacity="0"/>
+    </radialGradient>
+    <g id="flare">
+      <circle r="25" fill="url(#light)"/>
+      <ellipse rx="65" ry="3" fill="url(#light)"/>
+      <circle r="2" fill="#ffffec"/>
+    </g>
+    <g id="fibre" fill="none" stroke="url(#thread)" stroke-width=".8">
+      <path d="M-20 54C270 445 478 158 800 300S1340 400 1620 89"/>
+      <path d="M-20 67C270 434 478 166 800 300S1340 389 1620 95"/>
+      <path d="M-20 80C270 423 478 174 800 300S1340 378 1620 101"/>
+      <path d="M-20 93C270 412 478 182 800 300S1340 367 1620 107"/>
+      <path d="M-20 106C270 401 478 190 800 300S1340 356 1620 113"/>
+      <path d="M-20 119C270 390 478 198 800 300S1340 345 1620 119"/>
+      <path d="M-20 132C270 379 478 206 800 300S1340 334 1620 125"/>
+      <path d="M-20 145C270 368 478 214 800 300S1340 323 1620 131"/>
+    </g>
+    <g id="flow">
+      <use href="#fibre" opacity=".56"/>
+      <use href="#fibre" transform="translate(0 60) scale(1 .8)" opacity=".4"/>
+      <use href="#fibre" transform="translate(0 156) scale(1 .48)" opacity=".2"/>
+      <use href="#fibre" transform="translate(0 -93) scale(1 1.31)" opacity=".24"/>
+    </g>
+    <pattern id="dust" width="247" height="191" patternUnits="userSpaceOnUse" fill="#ffce76">
+      <circle cx="17" cy="58" r="1"/><circle cx="39" cy="82" r=".7"/>
+      <circle cx="177" cy="34" r=".9"/><circle cx="110" cy="130" r="1.2"/>
+      <circle cx="69" cy="45" r=".6"/><circle cx="149" cy="91" r=".7"/>
+      <circle cx="90" cy="10" r=".8"/><circle cx="201" cy="167" r="1"/>
+    </pattern>
+    <linearGradient id="fade" x2="0" y2="1">
+      <stop stop-color="white" stop-opacity="0"/>
+      <stop offset=".55" stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="veil"><path fill="url(#fade)" d="M0 0h1600v480H0z"/></mask>
+  </defs>
+  <g mask="url(#veil)">
+    <g fill="url(#haze)">
+      <ellipse cx="800" cy="300" rx="480" ry="115"/>
+      <ellipse rx="380" ry="86" transform="translate(215 240) rotate(13)"/>
+      <ellipse rx="330" ry="104" transform="translate(1399 225) rotate(-17)"/>
+    </g>
+    <use href="#flow"/>
+    <use href="#flow" transform="translate(1600 -70) scale(-1 1.23)" opacity=".63"/>
+    <use href="#fibre" transform="translate(1600 103) scale(-1 .65)" opacity=".32"/>
+    <path d="M-10 110C270 391 478 190 800 300S1340 345 1620 119" fill="none" stroke="url(#thread)" stroke-width="1.7"/>
+    <path fill="url(#dust)" opacity=".85" d="M0 0h1600v480H0z"/>
+    <path fill="url(#dust)" transform="scale(.68)" opacity=".65" d="M0 0h2400v640H0z"/>
+    <use href="#flare" x="202" y="243"/>
+    <use href="#flare" x="1355" y="239"/>
+    <use href="#flare" transform="translate(493 273) scale(.5)"/>
+    <use href="#flare" transform="translate(1105 302) scale(.65)"/>
+  </g>
+</svg>
