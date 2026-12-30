@@ -429,6 +429,32 @@
 </footer>
 
 
+  <script>
+    // Keep the existing EmailJS field and service value for SEO enquiries.
+    let updateSeoFields;
+    if (new URLSearchParams(location.search).get("service") === "seo-growth") {
+      const service = document.getElementById("service");
+      const account = document.getElementById("account");
+      const message = document.getElementById("message");
+      const label = document.querySelector('label[for="account"]');
+      const defaults = [account.placeholder, message.placeholder];
+      service.value = "Website";
+      updateSeoFields = () => {
+        const seo = service.value === "Website";
+        const ar = document.documentElement.lang === "ar";
+        label.textContent = seo ? (ar ? "رابط الموقع أو المتجر" : "Website or store URL")
+          : (ar ? "رابط حسابك / اسم الصفحة" : "Account link / page name");
+        account.placeholder = seo ? "https://example.com" : defaults[0];
+        message.placeholder = seo
+          ? (ar ? "السوق المستهدف، نوع النشاط، والهدف من تحسين محركات البحث" : "Target market, business type and SEO goal")
+          : defaults[1];
+      };
+      updateSeoFields();
+      service.addEventListener("change", updateSeoFields);
+      service.form.addEventListener("reset", () => queueMicrotask(updateSeoFields));
+    }
+  </script>
+
   <!-- EmailJS (client-side email sending) -->
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
@@ -599,6 +625,7 @@ if (name.length < 2){ showStatus('err', 'من فضلك اكتب الاسم بش�
         const v = dict[lang]?.[key];
         if (typeof v === "string") el.textContent = v;
       });
+      updateSeoFields?.();
     }
 
     applyLang("ar");
