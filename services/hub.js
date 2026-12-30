@@ -1,10 +1,11 @@
-// Follow the opt-in model on the Dubai page. Consent applies only to this hub.
+// Follow the opt-in model on the Dubai page. Keep each page’s consent separate.
 (() => {
-  const panel = document.querySelector('.hub .consent');
+  const seo = document.body.classList.contains('seo-hub');
+  const panel = document.querySelector('.hub .consent, .seo-hub .consent');
   if (!panel || navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
 
   const id = 'G-SR129X7VN0';
-  const key = 'vmc-services-analytics';
+  const key = seo ? 'vmc-seo-analytics' : 'vmc-services-analytics';
   let enabled = false;
   let configured = false;
 
@@ -54,11 +55,12 @@
     if (!enabled) return;
     const link = event.target.closest('a');
     if (!link) return;
-    const path = link.getAttribute('href');
+    const path = link.getAttribute('href').split('?')[0];
     const params = {
       send_to: id,
       cta_placement: link.closest('section, article[id], header, footer')?.id
     };
+    if (seo) params.service_id = 'seo-growth';
     let name = routes.get(path);
     if (link.hostname === 'wa.me') name = 'services_whatsapp_click';
     if (path.startsWith('/work/') && path !== '/work/') {
